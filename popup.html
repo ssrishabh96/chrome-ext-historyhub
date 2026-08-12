@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HistoryHub</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="#6366f1" stroke-width="2"/>
+          <polyline points="12,6 12,12 16,14" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>HistoryHub</h1>
+      </div>
+      <div class="header-actions">
+        <button id="exportBtn" class="icon-btn" title="Export History">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button id="clearBtn" class="icon-btn" title="Clear Filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-bar">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search history by title or URL..." autofocus>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label>From</label>
+        <input type="date" id="dateFrom">
+      </div>
+      <div class="filter-group">
+        <label>To</label>
+        <input type="date" id="dateTo">
+      </div>
+      <div class="filter-group">
+        <label>View</label>
+        <select id="viewMode">
+          <option value="list">List</option>
+          <option value="domains">Top Domains</option>
+          <option value="timeline">Timeline</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stats-bar" id="statsBar">
+      <span id="resultCount">-</span>
+      <span id="domainCount">-</span>
+    </div>
+
+    <div class="content" id="content">
+      <div class="loading">Loading history...</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
